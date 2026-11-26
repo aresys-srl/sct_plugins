@@ -222,6 +222,7 @@ paths = [
     "sct_terrasarx_reader/src",
     "sct_eos04_reader/src",
     "sct_biomass_reader/src",
+    "sct_paz_reader/src",
 ]
 
 # ----------------------------------------------------------------------------
