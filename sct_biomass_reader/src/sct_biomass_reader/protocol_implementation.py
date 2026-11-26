@@ -15,7 +15,14 @@ from bps.transcoder.sarproduct.biomass_l1product_reader import (
     BIOMASSL1Product,
     BIOMASSL1ProductReader,
 )
-from perseo_core.geometry import compute_ground_velocity, compute_incidence_angles, compute_look_angles
+from bps.transcoder.sarproduct.biomass_stackproduct_reader import (
+    BIOMASSStackProductReader,
+)
+from perseo_core.geometry import (
+    compute_ground_velocity,
+    compute_incidence_angles,
+    compute_look_angles,
+)
 from perseo_core.geometry.geocoding import inverse_geocoding_monostatic
 from perseo_core.geometry.navigation import CubicSplineTrajectory
 from perseo_core.geometry.pointing import (
@@ -137,7 +144,10 @@ class BiomassL1ProductManager:
 
     def __init__(self, path: str | Path, **kwargs) -> None:
         self._product_path = Path(path)
-        self._product = BIOMASSL1ProductReader(path).read()
+        try:
+            self._product = BIOMASSL1ProductReader(path).read()
+        except (FileNotFoundError, ValueError):
+            self._product = BIOMASSStackProductReader(path).read()
 
     @property
     def path(self) -> Path:
@@ -211,6 +221,7 @@ class BiomassChannelManager:
         self._g2s_poly = create_sorted_poly_list(product.ground_to_slant_list[channel_num])
         self._s2g_poly = create_sorted_poly_list(product.slant_to_ground_list[channel_num])
         self._signal_constants = _sampling_frequencies_from_metadata(product.sampling_constants_list[channel_num])
+        self._no_data_value = product.product_nodata_value
 
         centroid_poly = product.dc_vector_list[channel_num]
         self._doppler_centroid_poly = (
@@ -655,6 +666,9 @@ class BiomassChannelManager:
             target_block[0] : target_block[0] + target_block[2],
             target_block[1] : target_block[1] + target_block[3],
         ].T
+
+        # set to 0 invalid pixels
+        data[np.isclose(data, self._no_data_value)] = 0.0
 
         if self.radiometric_quantity != output_radiometric_quantity:
             azimuth_time, _ = self.pixel_to_times_conversion(azimuth_index=azimuth_index, range_index=range_index)
