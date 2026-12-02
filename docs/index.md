@@ -39,6 +39,7 @@ Here is an up-to-date list of the available plugins:
 | TERRASAR-X | *sct-terrasarx-reader* | [TERRASAR-X Plugin](./plugins/terrasarx/info.md) |
 | PAZ | *sct-paz-reader* | [PAZ Plugin](./plugins/paz/info.md) |
 | Biomass | *sct-biomass-reader* | [Biomass Plugin](./plugins/biomass/info.md) |
+| NISAR | *sct-nisar-reader* | [NISAR Plugin](./plugins/nisar/info.md) |
 | Aresys-Format | *sct-aresys-reader* | [Aresys Plugin](./plugins/aresys/info.md) |
 
 ## Installation

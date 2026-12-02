@@ -1,0 +1,11 @@
+{
+    "nisar": {
+        "slc-pta": {
+            "analysis": "point_target",
+            "product": "C:/Users/giorgio.parma/Aresys_DATA/sct_data/nisar/NISAR_L1_PR_RSLC_025_034_A_019_4005_DHDH_A_20260710T130825_20260710T130900_P05023_N_F_J_001.h5",
+            "config": "C:/Users/giorgio.parma/Aresys_DATA/sct_data/configurations/test_906f38dc_config.toml",
+            "targets": "C:/Users/giorgio.parma/Aresys_DATA/sct_data/nisar/rosamond_point_target.csv",
+            "reference_output": ""
+        }
+    }
+}

@@ -28,6 +28,7 @@ unified protocol, enabling all analyses regardless of the input format.
 | **sct-terrasarx-reader** | [![PyPI](https://img.shields.io/pypi/v/sct-terrasarx-reader)](https://pypi.org/project/sct-terrasarx-reader/) | [![CI](https://github.com/aresys-srl/sct_plugins/actions/workflows/terrasarx.yml/badge.svg?branch=main)](https://github.com/aresys-srl/sct_plugins/actions/workflows/terrasarx.yml) | TerraSAR-X Level 1 products |
 | **sct-biomass-reader** | [![PyPI](https://img.shields.io/pypi/v/sct-biomass-reader)](https://pypi.org/project/sct-biomass-reader/) | [![CI](https://github.com/aresys-srl/sct_plugins/actions/workflows/biomass.yml/badge.svg?branch=main)](https://github.com/aresys-srl/sct_plugins/actions/workflows/biomass.yml) | Biomass Level 1 products |
 | **sct-paz-reader** | [![PyPI](https://img.shields.io/pypi/v/sct-paz-reader)](https://pypi.org/project/sct-paz-reader/) | [![CI](https://github.com/aresys-srl/sct_plugins/actions/workflows/paz.yml/badge.svg?branch=main)](https://github.com/aresys-srl/sct_plugins/actions/workflows/paz.yml) | PAZ Level 1 products |
+| **sct-nisar-reader** | [![PyPI](https://img.shields.io/pypi/v/sct-nisar-reader)](https://pypi.org/project/sct-nisar-reader/) | [![CI](https://github.com/aresys-srl/sct_plugins/actions/workflows/nisar.yml/badge.svg?branch=main)](https://github.com/aresys-srl/sct_plugins/actions/workflows/nisar.yml) | NISAR Level 1 products |
 
 ## Documentation
 
